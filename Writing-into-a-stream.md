@@ -51,12 +51,13 @@ GZip compressed. The compression can be disabled by passing `gzip=False` when
 opening an stream (works for both `dump` and `open` methods).
 
 ### Buffered write
-By default, all protobuf messages provided on each `write` call are written in a
+By default, the buffer size is zero meaning no buffering. In this case, all
+protobuf messages provided on each `write` call are written in a
 group of messages (see [Stream library](https://github.com/vgteam/stream) for
-encoding details). The messages can be buffered and write to the stream in a
-group of fixed size whenever possible. The size of the buffer can be set by
-keyword argument `buffer_size` to `open` or `dump` methods or when `Stream` class is
-constructed. The default buffer size is 0 meaning no buffering.
+encoding details). The messages can be buffered and written into a stream in a
+fixed-size group by setting buffer size to a non-zero value when opening an
+stream. The size of the buffer can be set by keyword argument `buffer_size`
+passed to `open` or `dump` methods.
 
 ### Grouping message
 Messages can be grouped in varied size when writing to a stream by setting
