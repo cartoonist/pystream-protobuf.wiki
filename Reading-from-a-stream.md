@@ -1,4 +1,4 @@
-## High-level method `parse`
+### High-level method `parse`
 Here is an example to read a file or stream containing multiple protobuf messages using `parse` method.
 In this example, the input file contains multiple `Alignment` messages defined in [`vg.proto`](https://github.com/vgteam/vg/blob/master/src/vg.proto). "Alignment" message type only serves as an example. The input file can contain any other protobuf messages of the same type which should be provided as an argument to `parse` method:
 
@@ -16,7 +16,7 @@ for message in stream.parse(f, vg_pb2.Alignment):
    ...
 ```
 
-## Low-level method `open`
+### Low-level method `open`
 `open` method opens a stream and returns an iterable `Stream` object. It mimics built-in open method.
 Iterating over `Stream` object yields the message raw data without parsing. It can be useful when different types of messages are present in the file/stream. Otherwise, `parse` is recommended.
 
@@ -47,3 +47,8 @@ The stream can be closed by calling `close` method explicitly, especially when
 `Stream` is opened without using context management (`with` statement).
 
 ---
+
+### Optional GZip compression
+The streams encoded by [Stream library](https://github.com/vgteam/stream) is
+GZip compressed. The compression can be disabled by passing `gzip=False` when
+opening an stream (works for both `parse` and `open` methods).
