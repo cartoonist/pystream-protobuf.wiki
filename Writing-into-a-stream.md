@@ -48,7 +48,7 @@ Particularly, a stream must be closed when it is opened without using context ma
 ### Optional GZip compression
 The streams encoded by [Stream library](https://github.com/vgteam/stream) is
 GZip compressed. The compression can be disabled by passing `gzip=False` when
-opening an stream (works for both `dump` or `open` methods).
+opening an stream (works for both `dump` and `open` methods).
 
 ### Buffered write
 By default, all protobuf messages provided on each `write` call are written in a
