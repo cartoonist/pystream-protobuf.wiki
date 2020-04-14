@@ -1,6 +1,6 @@
 ## High-level method `parse`
 Here is an example to read a file or stream containing multiple protobuf messages using `parse` method.
-In this example, the input file contains multiple `Alignment` messages defined in [`vg.proto`](https://github.com/vgteam/vg/blob/master/src/vg.proto). But the input file can contain any other protobuf messages of the same type and. The file name or file object and the message type should be provided as an argument to `parse` method:
+In this example, the input file contains multiple `Alignment` messages defined in [`vg.proto`](https://github.com/vgteam/vg/blob/master/src/vg.proto). "Alignment" message type only serves as an example. The input file can contain any other protobuf messages of the same type which should be provided as an argument to `parse` method:
 
 ```python
 import stream
