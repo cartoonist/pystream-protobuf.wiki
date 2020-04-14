@@ -1,0 +1,64 @@
+### High-level method `dump`
+Multiple protobuf messages can be written into a file or any output stream by
+calling `dump` function. In this example, `messages` is a list of protobuf messages which are written into the specified output stream/file:
+
+```python
+import stream
+
+# dump by file name
+stream.dump('test.gam', *messages)
+
+# dump by file object
+stream.dump(f, *messages)
+```
+
+---
+**NOTE**
+
+After dumping a set of messages, the stream gets closed. Another call for `dump` will rewrite the output file.
+
+---
+
+### Low-level method `open`
+This method opens an output stream and return iterable `Stream` object. It gets more control over the output stream as it does not get closed after each writing. So, the output file can be appended. This example show how to append two list of messages to an output stream:
+
+```python
+import stream
+
+# open by file name in append ('ab') mode
+with stream.open('test.gam', 'ab') as ostream:
+    ostream.write(*messages)
+    ostream.write(*another_messages)
+
+# open by file object `f` in append ('ab') mode
+# NOTE that file-like object `f` is passed as a keyword argument `fileobj`
+with stream.open(fileobj=f, 'ab') as ostream:
+    ostream.write(*messages)
+    ostream.write(*another_messages)
+```
+
+---
+**NOTE**
+
+A stream can be explicitly closed by calling `close` method.
+Particularly, a stream must be closed when it is opened without using context manager (`with` statement).
+
+---
+
+### Optional GZip compression
+The streams encoded by [Stream library](https://github.com/vgteam/stream) is
+GZip compressed. The compression can be disabled by passing `gzip=False` when
+opening an stream (works for both `dump` or `open` methods).
+
+### Buffered write
+By default, all protobuf messages provided on each `write` call are written in a
+group of messages (see [Stream library](https://github.com/vgteam/stream) for
+encoding details). The messages can be buffered and write to the stream in a
+group of fixed size whenever possible. The size of the buffer can be set by
+keyword argument `buffer_size` to `open` or `dump` methods or when `Stream` class is
+constructed. The default buffer size is 0 meaning no buffering.
+
+### Grouping message
+Messages can be grouped in varied size when writing to a stream by setting
+buffer size sufficiently large or infinity (-1) and calling `flush` method
+of `Stream` class whenever desired.
