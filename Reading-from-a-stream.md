@@ -17,7 +17,7 @@ for message in stream.parse(f, vg_pb2.Alignment):
 ```
 
 ## Low-level method `open`
-`open` method opens a stream and returns an iterable `Stream` object.
+`open` method opens a stream and returns an iterable `Stream` object. It mimics built-in open method.
 Iterating over `Stream` object yields the message raw data without parsing. It can be useful when different types of messages are present in the file/stream. Otherwise, `parse` is recommended.
 
 ```python
