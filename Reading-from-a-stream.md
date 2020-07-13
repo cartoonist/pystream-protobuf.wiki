@@ -51,7 +51,7 @@ The stream can be closed by calling `close` method explicitly, especially when
 ### Optional GZip compression
 The streams encoded by [Stream library](https://github.com/vgteam/stream) is
 GZip compressed. The compression can be disabled by passing `gzip=False` when
-opening an stream (works for both `parse` and `open` methods).
+opening a stream (works for both `parse` and `open` methods).
 
 ### Group delimiter
 Group of objects can be separated by a delimiter of the choice (or by default
