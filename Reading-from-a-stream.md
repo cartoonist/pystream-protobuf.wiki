@@ -57,6 +57,6 @@ opening a stream (works for both `parse` and `open` methods).
 Group of objects can be separated by a delimiter of the choice (or by default
 `None`) when reading from a stream. Sometimes, it can help to identify the end
 of a group which is transparent for the library user by default. This feature can be
-enable by setting `group_delimiter` to `True` when constructing a Stream
+enable by setting `group_delimiter` to `True` when constructing a `Stream`
 instance or opening a stream. The delimiter class can also be specified by
 `delimiter_cls`.
