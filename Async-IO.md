@@ -18,7 +18,7 @@ async def retrieve():
 ```
 
 ### Low-level method `open`
-This method creates an `Stream` instance which is an async iterator; i.e. it implements `__aiter__`, and `__anext__`. Iterating over `Stream` async iterator yields messages raw data:
+This method creates a `Stream` instance which is an async iterator; i.e. it implements `__aiter__`, and `__anext__`. Iterating over `Stream` async iterator yields messages raw data:
 
 ```python
 async def retrieve():
