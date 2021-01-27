@@ -13,9 +13,22 @@ stream.dump(f, *messages)
 ```
 
 ---
+**NOTE for [vg](https://github.com/vgteam/vg) users**
+
+The new version of stream library by [libvgio](https://github.com/vgteam/libvgio) writes
+a header at the start of the stream depending on the output format. For example, headers
+like `b'GAM'` or `b'VG'` can be found before the actual protobuf messages. In order to
+keep the generated files by pyStream compatible with the new version of stream, you should
+write the expected header value to the file using `header` keyword argument; e.g.
+`stream.dump('test.gam', *messages, header=b'GAM')` for GAM files and `header=b'VG'` for
+VG files (introduced in v1.6.2).
+
+---
+
+---
 **NOTE**
 
-After dumping a set of messages, the stream gets closed. Another call for `dump` will rewrite the output file.
+After dumping a set of messages, the stream gets closed. Another call for `dump` will rewrite the output file unless the underlying file is not opened by the stream; i.e. the stream is created by providing a file object rather than a file name.
 
 ---
 
@@ -44,6 +57,9 @@ A stream can be explicitly closed by calling `close` method.
 Particularly, a stream must be closed when it is opened without using context manager (`with` statement).
 
 ---
+
+### Header
+Since v1.6.2, a header can be written at the start of output streams by providing the `header` argument to any API functions (both `dump` and `write` functions or when a `Stream` is instantiated).
 
 ### Optional GZip compression
 The streams encoded by [Stream library](https://github.com/vgteam/stream) is
