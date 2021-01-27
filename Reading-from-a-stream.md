@@ -16,6 +16,18 @@ for message in stream.parse(f, vg_pb2.Alignment):
    ...
 ```
 
+---
+**NOTE for [vg](https://github.com/vgteam/vg) users**
+
+The new version of stream library by [libvgio](https://github.com/vgteam/libvgio) writes
+a header at the start of the stream depending on the output format. For example, headers
+like `b'GAM'` or `b'VG'` can be found before the actual protobuf messages. In order to
+make above examples work with the new version of stream, you should provide the expected
+value using `header` keyword argument; e.g.
+`stream.parse('test.gam', vg_pb2.Alignment, header=b'GAM')` for GAM files (introduced in v1.6.2).
+
+---
+
 ### Low-level method `open`
 `open` method opens a stream and returns an iterable `Stream` object. It mimics built-in open method.
 Iterating over `Stream` object yields the message raw data without parsing. It can be useful when different types of messages are present in the file/stream. Otherwise, `parse` is recommended.
@@ -39,6 +51,8 @@ with stream.open(fileobj=f, 'rb') as istream:
         message.ParseFromString(data)
         # work with message
 ```
+
+Like `parse`, the `open` function also accepts `header` argument in case the input file contains a header.
 
 ---
 **NOTE**
