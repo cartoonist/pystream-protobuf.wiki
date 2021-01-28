@@ -68,6 +68,24 @@ statement).
 
 ---
 
+### Writing non-protobuf serializable objects
+Since v1.6.3, not only protobuf messages but also any serializable objects can
+be written to output streams. You can provide a custom serialize function using
+`serialize` keyword argument to any API methods or Stream class. The given
+method should take an object and return its serialized byte string.
+
+As a special case, byte arrays can be written to the stream using
+`serialize=lambda x:x`. For example:
+
+```python
+with stream.open('file.out', 'wb', serialize=lambda x:x) as ostream:
+    ostream.write(b'hello')
+    ostream.write(b'world!')
+```
+
+The resulting file would contain two objects `b'hello'`, and `b'world!'` of
+`bytes` type.
+
 ### Header
 Since v1.6.2, a header can be written at the start of output streams by
 providing the `header` argument to any API functions (both `dump` and `write`
