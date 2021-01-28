@@ -1,6 +1,7 @@
 ### High-level method `dump`
 Multiple protobuf messages can be written into a file or any output stream by
-calling `dump` function. In this example, `messages` is a list of protobuf messages which are written into the specified output stream/file:
+calling `dump` function. In this example, `messages` is a list of protobuf
+messages which are written into the specified output stream/file:
 
 ```python
 import stream
@@ -15,25 +16,33 @@ stream.dump(f, *messages)
 ---
 **NOTE for [vg](https://github.com/vgteam/vg) users**
 
-The new version of stream library by [libvgio](https://github.com/vgteam/libvgio) writes
-a header at the start of the stream depending on the output format. For example, headers
-like `b'GAM'` or `b'VG'` can be found before the actual protobuf messages. In order to
-keep the generated files by pyStream compatible with the new version of stream, you should
-write the expected header value to the file using `header` keyword argument; e.g.
-`stream.dump('test.gam', *messages, header=b'GAM')` for GAM files and `header=b'VG'` for
-VG files (introduced in v1.6.2).
+The new version of stream library, now as a part of
+[libvgio](https://github.com/vgteam/libvgio), writes a header at the start of
+the stream depending on the output format. For example, headers like `b'GAM'` or
+`b'VG'` can be found before the actual protobuf messages in GAM and VG files
+repectively. In order to keep the generated files by pyStream compatible with
+the new version of stream, you should write the expected header value to the
+file using `header` keyword argument; e.g.
+`stream.dump('test.gam', *messages, header=b'GAM')` for GAM files and
+`header=b'VG'` for VG files (introduced in v1.6.2).
 
 ---
 
 ---
 **NOTE**
 
-After dumping a set of messages, the stream gets closed. Another call for `dump` will rewrite the output file unless the underlying file is not opened by the stream; i.e. the stream is created by providing a file object rather than a file name.
+After dumping a set of messages, the stream gets closed. Another call for `dump`
+will rewrite the output file unless the underlying file is not opened by the
+stream; i.e. the stream is created by providing a file object rather than a file
+name.
 
 ---
 
 ### Low-level method `open`
-This method opens an output stream and return iterable `Stream` object. It gets more control over the output stream as it does not get closed after each writing. So, the output file can be appended. This example show how to append two list of messages to an output stream:
+This method opens an output stream and return iterable `Stream` object. It gets
+more control over the output stream as it does not get closed after each
+writing. So, the output file can be appended. This example show how to append
+two list of messages to an output stream:
 
 ```python
 import stream
@@ -53,13 +62,17 @@ with stream.open(fileobj=f, 'ab') as ostream:
 ---
 **NOTE**
 
-A stream can be explicitly closed by calling `close` method.
-Particularly, a stream must be closed when it is opened without using context manager (`with` statement).
+A stream can be explicitly closed by calling `close` method. Particularly, a
+stream must be closed when it is opened without using context manager (`with`
+statement).
 
 ---
 
 ### Header
-Since v1.6.2, a header can be written at the start of output streams by providing the `header` argument to any API functions (both `dump` and `write` functions or when a `Stream` is instantiated).
+Since v1.6.2, a header can be written at the start of output streams by
+providing the `header` argument to any API functions (both `dump` and `write`
+functions or when a `Stream` is instantiated). Headers are byte strings which
+can be helpful for detecting the type of upcoming messages in the stream.
 
 ### Optional GZip compression
 The streams encoded by [Stream library](https://github.com/vgteam/stream) is
