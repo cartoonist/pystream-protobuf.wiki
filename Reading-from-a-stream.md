@@ -19,10 +19,11 @@ for message in stream.parse(f, vg_pb2.Alignment):
 ---
 **NOTE for [vg](https://github.com/vgteam/vg) users**
 
-The new version of stream library by [libvgio](https://github.com/vgteam/libvgio) writes
-a header at the start of the stream depending on the output format. For example, headers
-like `b'GAM'` or `b'VG'` can be found before the actual protobuf messages. In order to
-make above examples work with the new version of stream, you should provide the expected
+The new version of stream library, now as a part of
+[libvgio](https://github.com/vgteam/libvgio), writes a header at the start of
+the stream depending on the output format. For example, headers like `b'GAM'` or
+`b'VG'` can be found before the actual protobuf messages in GAM and VG files
+repectively. In order to make above examples work with the new version of stream, you should provide the expected
 value using `header` keyword argument; e.g.
 `stream.parse('test.gam', vg_pb2.Alignment, header=b'GAM')` for GAM files (introduced in v1.6.2).
 
@@ -61,6 +62,16 @@ The stream can be closed by calling `close` method explicitly, especially when
 `Stream` is opened without using context management (`with` statement).
 
 ---
+
+### Header
+Since v1.6.2, a stream can have a header at its start. This header can be
+verified by providing the expected value using `header` argument to any API
+functions (both `parse` and `open` functions or when a `Stream` is
+instantiated). If the fetched header is different from the expected value,
+an exception is raised
+
+Headers are byte strings which can be fetched using low-level API methods (i.e.
+`open`) in case they are unknown at the time of reading.
 
 ### Optional GZip compression
 The streams encoded by [Stream library](https://github.com/vgteam/stream) is
