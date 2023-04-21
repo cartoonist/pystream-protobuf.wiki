@@ -14,6 +14,7 @@ stream.dump(f, *messages)
 ```
 
 ---
+
 **NOTE for [vg](https://github.com/vgteam/vg) users**
 
 The new version of stream library, now as a part of
@@ -29,6 +30,7 @@ file using `header` keyword argument; e.g.
 ---
 
 ---
+
 **NOTE**
 
 After dumping a set of messages, the stream gets closed. Another call for `dump`
@@ -60,6 +62,7 @@ with stream.open(fileobj=f, 'ab') as ostream:
 ```
 
 ---
+
 **NOTE**
 
 A stream can be explicitly closed by calling `close` method. Particularly, a
@@ -91,6 +94,10 @@ Since v1.6.2, a header can be written at the start of output streams by
 providing the `header` argument to any API functions (both `dump` and `write`
 functions or when a `Stream` is instantiated). Headers are byte strings which
 can be helpful for detecting the type of upcoming messages in the stream.
+
+Since v1.6.4, a stream can write the header tag before each message group if
+option `persistent_header` is set. It can be useful for indicating what type
+of messages is upcoming.
 
 ### Optional GZip compression
 The streams encoded by [Stream library](https://github.com/vgteam/stream) is
