@@ -17,15 +17,32 @@ for message in stream.parse(f, vg_pb2.Alignment):
 ```
 
 ---
+
 **NOTE for [vg](https://github.com/vgteam/vg) users**
 
-The new version of stream library, now as a part of
-[libvgio](https://github.com/vgteam/libvgio), writes a header at the start of
+The new version of vg stream library, now as a part of
+[libvgio](https://github.com/vgteam/libvgio), writes a header tag at the start of
 the stream depending on the output format. For example, headers like `b'GAM'` or
 `b'VG'` can be found before the actual protobuf messages in GAM and VG files
-repectively. In order to make above examples work with the new version of stream, you should provide the expected
-value using `header` keyword argument; e.g.
-`stream.parse('test.gam', vg_pb2.Alignment, header=b'GAM')` for GAM files (introduced in v1.6.2).
+repectively. In order to make above examples work with the new version of stream,
+you should provide the expected value using `header` keyword argument; e.g.
+`stream.parse('test.gam', vg_pb2.Alignment, header=b'GAM')` for GAM files
+(introduced in pyStream v1.6.2).
+
+There are some cases that header tags appear between protobuf messages in vg file
+format families; for example a VG file (which is a stream of `vg_pb2.Graph` protobuf
+messages) may look like:
+
+```
+┌───────┬───────┬─────────────────────────────────────┬───────┬─────┐
+│ b'VG' │ count │ vg_pb2.Graph.SerializeToString()... │ b'VG' │ ... │
+└───────┴───────┴─────────────────────────────────────┴───────┴─────┘
+```
+
+This kind of header tags is called _persistent headers_ here which can be set by
+passing `persistent_header=True` (introduced in pyStream v1.6.4) when constructing
+a stream; i.e.
+`stream.parse('test.vg', vg_pb2.Graph, header=b'VG', persistent_header=True)`.
 
 ---
 
@@ -64,14 +81,16 @@ The stream can be closed by calling `close` method explicitly, especially when
 ---
 
 ### Header
-Since v1.6.2, a stream can have a header at its start. This header can be
-verified by providing the expected value using `header` argument to any API
-functions (both `parse` and `open` functions or when a `Stream` is
+Since v1.6.2, a stream can have a header at its start. A header is a byte string
+and can be verified by providing the expected value using `header` argument to
+any API functions (both `parse` and `open` functions or when a `Stream` is
 instantiated). If the fetched header is different from the expected value,
-an exception is raised
+an exception is raised. Byte string headers can be fetched using low-level API
+methods (i.e. `open`) in case they are unknown at the time of reading.
 
-Headers are byte strings which can be fetched using low-level API methods (i.e.
-`open`) in case they are unknown at the time of reading.
+If the same header occurs between group of messages rather than just at the start
+(which is called _persistent header_), set `persistent_header` option to `True`
+when calling API functions (since v1.6.4).
 
 ### Optional GZip compression
 The streams encoded by [Stream library](https://github.com/vgteam/stream) is
