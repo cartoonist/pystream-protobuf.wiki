@@ -29,9 +29,9 @@ you should provide the expected value using `header` keyword argument; e.g.
 `stream.parse('test.gam', vg_pb2.Alignment, header=b'GAM')` for GAM files
 (introduced in pyStream v1.6.2).
 
-There are some cases that header tags appear between protobuf messages in vg file
-format families; for example a VG file (which is a stream of `vg_pb2.Graph`
-messages) may look like:
+Header tags might appear between protobuf messages in vg file format
+families and not just at the start of the stream; for example a VG file
+(which is a stream of `vg_pb2.Graph` messages) may look like:
 
 ```
 ┌───────┬───────┬─────────────────────────────────────┬───────┬─────┐
@@ -39,9 +39,9 @@ messages) may look like:
 └───────┴───────┴─────────────────────────────────────┴───────┴─────┘
 ```
 
-This kind of header tags is called _persistent headers_ here which can be set by
-passing `persistent_header=True` (introduced in pyStream v1.6.4) when constructing
-a stream; e.g.
+This kind of header tags is called _persistent headers_ here. Since version
+v1.6.4, `parse` function expect such tags between vg chunks when option
+`persistent_header=True` is passed. For instance:
 `stream.parse('test.vg', vg_pb2.Graph, header=b'VG', persistent_header=True)`.
 
 ---
